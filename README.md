@@ -1,33 +1,100 @@
-# CHEMIA BEZ GRANIC (Chemistry Without Borders)
+# KATALIZATOR: chemia bez granic
 
 Logiczno-zręcznościowa gra retro dla DOS, napisana w czystym asemblerze x86 (NASM),
 16-bitowy tryb rzeczywisty, plik wykonywalny `.COM` (~8 KB). Bez bibliotek C
 i zewnętrznych silników: grafika VGA, czcionka, sprite'y, dźwięk i fizyka są
 zaimplementowane od zera.
 
-## Uruchomienie
+Jesteś badaczem w międzynarodowym laboratorium. Z pojedynczych atomów
+ślizgających się po planszy syntetyzujesz cząsteczki, przerzucając atomy przez
+portale katalizatorów i półprzepuszczalne membrany, zanim skończy się czas.
+
+![Ekran tytułowy](screenshots/01_menu.png)
+
+| Portal katalizatora przenosi atom za barierę | Membrana przepuszcza tylko wodór |
+|---|---|
+| ![Poziom 2: portal](screenshots/02_portal.png) | ![Poziom 4: membrana](screenshots/03_membrana.png) |
+| **Synteza etanolu, poziom 5** | **Ekran zwycięstwa** |
+| ![Poziom 5: synteza](screenshots/04_synteza.png) | ![Zwycięstwo](screenshots/05_zwyciestwo.png) |
+
+## Jak uruchomić
+
+Gra to jeden plik `kataliza.com`, gotowy w repozytorium; nie trzeba niczego
+kompilować. Potrzebny jest tylko emulator DOS-a.
+
+### 1. Pobierz grę
 
 ```bash
-make            # nasm -f bin main.asm -o chemia.com
-make run        # uruchamia grę w DOSBox
+git clone https://github.com/MarcelBaka/katalizator.git
+cd katalizator
+```
+
+Albo bez gita: na stronie repozytorium kliknij **Code → Download ZIP**
+i rozpakuj archiwum.
+
+### 2. Zainstaluj emulator DOSBox
+
+Wystarczy dowolny z nich:
+
+- **DOSBox Staging**: https://www.dosbox-staging.org (Windows, macOS, Linux),
+- **DOSBox-X**: https://dosbox-x.com,
+- klasyczny **DOSBox**: https://www.dosbox.com.
+
+Na Linuksie (Debian/Ubuntu) najprościej:
+
+```bash
+sudo apt install dosbox
+```
+
+### 3. Uruchom
+
+**Najprościej (każdy system):** przeciągnij plik `kataliza.com` na ikonę
+DOSBoxa. Gra wystartuje od razu.
+
+**Z terminala** (macOS / Linux / Windows), w folderze z grą:
+
+```bash
+dosbox kataliza.com
+```
+
+(Na macOS i Windows polecenie `dosbox` działa tylko wtedy, gdy instalator
+dodał je do ścieżki; w przeciwnym razie użyj przeciągania pliku na ikonę.)
+
+**Ręcznie, w samym DOSBoxie** (np. gdy gra leży w `C:\gry\katalizator`
+albo `~/gry/katalizator`), wpisz w oknie DOSBoxa:
+
+```
+mount c C:\gry\katalizator
+c:
+kataliza
+```
+
+Przydatne klawisze DOSBoxa: **Alt+Enter** przełącza pełny ekran,
+**Ctrl+F10** zwalnia mysz. Tempo gry jest liczone z zegara BIOS, więc działa
+jednakowo przy każdym ustawieniu szybkości emulatora.
+
+### Kompilacja ze źródeł (opcjonalnie)
+
+Wymaga NASM 2.x lub nowszego (`brew install nasm`, `sudo apt install nasm`,
+albo https://nasm.us na Windows):
+
+```bash
+make            # nasm -f bin main.asm -o kataliza.com
+make run        # kompiluje i uruchamia w DOSBoxie
 ```
 
 Bez `make`:
 
 ```bash
-nasm -f bin main.asm -o chemia.com
-dosbox chemia.com
+nasm -f bin main.asm -o kataliza.com
 ```
 
-Wymagania: NASM 2.x lub nowszy, DOSBox / DOSBox-X / DOSBox Staging (lub dowolny
-DOS z kartą VGA i procesorem 386+, ok. 200 KB wolnej pamięci konwencjonalnej).
-Tempo gry jest taktowane zegarem BIOS, więc nie zależy od ustawienia `cycles`;
-więcej cykli daje tylko płynniejszy obraz.
+Inne cele: `make test-level LEVEL=5` buduje wersję zaczynającą od wybranego
+poziomu (`kataliza5.com`), a `make run-qemu DOSIMG=freedos.img` uruchamia grę
+w QEMU z obrazu dysku z DOS-em, na który skopiowano `kataliza.com`.
 
-QEMU: `make run-qemu DOSIMG=freedos.img` (obraz dysku z DOS-em, na który
-skopiowano `chemia.com`; dźwięk przez `QEMU_AUDIO=...`, zob. Makefile).
-
-Wersja testowa zaczynająca od wybranego poziomu: `make test-level LEVEL=5`.
+Prawdziwy sprzęt lub inny DOS: procesor 386+, karta VGA, ok. 200 KB wolnej
+pamięci konwencjonalnej.
 
 ## Zasady
 

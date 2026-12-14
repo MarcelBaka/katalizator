@@ -1,10 +1,10 @@
 ; =============================================================================
 ;
-;   CHEMIA BEZ GRANIC  (Chemistry Without Borders)
+;   KATALIZATOR - chemia bez granic  (Chemistry Without Borders)
 ;   Logiczno-zrecznosciowa gra retro dla DOS - plik wykonywalny .COM
 ;   Czysty asembler x86 (NASM), 16-bitowy tryb rzeczywisty, VGA Mode 13h.
 ;
-;   Kompilacja:  nasm -f bin main.asm -o chemia.com
+;   Kompilacja:  nasm -f bin main.asm -o kataliza.com
 ;
 ;   UKLAD PAMIECI
 ;   -------------
@@ -262,13 +262,13 @@ compose_menu_bg:
         call    fill_rect
 
         mov     si, str_title
-        mov     dx, 8
-        mov     cl, 2
+        mov     dx, 4
+        mov     cl, 3
         mov     ah, 13
         mov     al, 0
         call    draw_big_c
         mov     si, str_subtitle
-        mov     dx, 29
+        mov     dx, 31
         mov     ah, 14
         call    draw_string_c
 
@@ -1375,8 +1375,8 @@ bnc_init:
 ; =============================================================================
 ;  Napisy (bez polskich znakow diakrytycznych - czcionka ASCII)
 ; =============================================================================
-str_title:      db "CHEMIA BEZ GRANIC", 0
-str_subtitle:   db "CHEMISTRY WITHOUT BORDERS", 0
+str_title:      db "KATALIZATOR", 0
+str_subtitle:   db "CHEMIA BEZ GRANIC", 0
 str_start:      db "START", 0
 str_esc_dos:    db "ESC - WYJSCIE DO DOS", 0
 menu_lines:
@@ -1406,8 +1406,8 @@ str_victory:    db "ZWYCIESTWO!", 0
 str_vic1:       db "WSZYSTKIE CZASTECZKI ZSYNTETYZOWANE!", 0
 str_vic2:       db "LABORATORIUM BEZ GRANIC GRATULUJE", 0
 str_final:      db "WYNIK KONCOWY", 0
-msg_mem:        db "CHEMIA BEZ GRANIC: za malo pamieci (potrzeba ~200 KB).", 13, 10, "$"
-msg_bye:        db "CHEMIA BEZ GRANIC - dziekujemy za gre!", 13, 10, "$"
+msg_mem:        db "KATALIZATOR: za malo pamieci (potrzeba ~200 KB).", 13, 10, "$"
+msg_bye:        db "KATALIZATOR - dziekujemy za gre!", 13, 10, "$"
 
 ; =============================================================================
 ;  Zmienne gry (BSS)
